@@ -32,7 +32,9 @@ def block(notes):
         f'<li><a href="{html.escape(n["noteUrl"])}" rel="noopener" target="_blank">{html.escape(n["name"])}</a>'
         f'{"（有料・" + str(n["price"]) + "円）" if n.get("price") else ""}</li>'
         for n in notes)
-    return (f'{START}<section class="note-links"><h2>筆者のnote（実務の記録）</h2>'
+    items = ('<li><a href="https://www.amazon.co.jp/dp/B0H85K6DXJ" rel="noopener" target="_blank">'
+             'Kindle本『Web制作の見積もりで赤字を出さない』</a>（有料・500円。このサイトの見積もりの考え方を1冊にまとめた本）</li>') + items
+    return (f'{START}<section class="note-links"><h2>筆者の本とnote（実務の記録）</h2>'
             f'<p class="note">このサイトの作者がnoteに書いている、実際の案件での記録です。</p><ul>{items}</ul></section>{END}')
 
 
