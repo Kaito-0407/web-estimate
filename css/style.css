@@ -99,3 +99,14 @@ button.ghost { color: var(--t2); }
 .article .lead { color: var(--t2); }
 .note-links { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
 .note-links .note { margin: 0 0 8px; }
+
+/* 請求書 */
+label.wide { margin-top: 10px; }
+textarea { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; color: var(--ink); resize: vertical; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.inv-total { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.note.src { margin: 12px 0 0; }
+.inv-dates { display: flex; gap: 24px; flex-wrap: wrap; margin: 12px 0 0; }
+.inv-dates div { display: flex; gap: 8px; } .inv-dates dt { color: #333; } .inv-dates dd { margin: 0; font-weight: 600; }
+.bank { margin-top: 14px; border: 1px solid #999; padding: 8px 12px; }
+.bank p { margin: 2px 0; } .bank-h { font-weight: 600; }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請求書作成（無料・登録不要）｜Web制作・フリーランス向け</title>
+<meta name="description" content="Web制作・フリーランス向けの請求書を、登録不要・無料でブラウザだけで作成。見積書メーカーの明細をそのまま請求書にして、印刷からPDFで保存できます。適格請求書（インボイス）の記載事項の不足も表示。入力内容は外部に送信されません。">
+<link rel="canonical" href="https://estimate.k-web-lab.com/invoice">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site">
+  <h1>請求書作成（無料・登録不要）</h1>
+  <p>Web制作・フリーランス向け。<a href="./">見積書メーカー</a>の明細をそのまま請求書にします。入力内容はこのブラウザの中だけに保存され、外部には送信されません（アクセス数の計測のみ Cloudflare Web Analytics を利用しています）。</p>
+</header>
+
+<main class="app">
+  <section class="panel inputs" aria-labelledby="h-input">
+    <h2 id="h-input">請求書の情報</h2>
+    <div class="grid">
+      <label>宛名（会社名）<input id="f-client" autocomplete="organization"></label>
+      <label>件名<input id="f-subject"></label>
+      <label>発行者（氏名・屋号）<input id="f-issuer"></label>
+      <label>インボイス登録番号<input id="f-invoiceNo" placeholder="T1234567890123"></label>
+      <label>請求日<input id="f-invDate" type="date"></label>
+      <label>取引年月日（納品・役務の提供日）<input id="f-txDate" type="date"></label>
+      <label>お支払期限<input id="f-dueDate" type="date"></label>
+    </div>
+    <label class="wide">お振込先（銀行名・支店・種別・口座番号・名義）<textarea id="f-bank" rows="3" placeholder="〇〇銀行 〇〇支店 普通 1234567 カ）〇〇"></textarea></label>
+    <p class="note" id="lines-src"></p>
+    <p class="note">明細と金額を変えるときは <a href="./">見積書メーカー</a> で編集してください（同じブラウザなら自動で反映されます）。</p>
+  </section>
+
+  <section class="panel result" aria-labelledby="h-result">
+    <h2 id="h-result">ご請求金額（税込）</h2>
+    <p class="inv-total" id="total"></p>
+    <div id="warn" class="warn" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" id="print" class="primary">請求書をPDFで保存（印刷）</button>
+    </div>
+    <p class="note src">記載事項の根拠：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" rel="noopener" target="_blank">国税庁 No.6625 適格請求書等の記載事項</a></p>
+  </section>
+
+  <section class="panel preview" aria-label="請求書のプレビュー">
+    <h2>請求書のプレビュー</h2>
+    <article id="sheet" class="sheet"></article>
+  </section>
+</main>
+
+<footer class="site">
+  <p>このツールは記載内容の作成を補助するものです。税務上の取り扱いは、国税庁の案内や税理士にご確認ください。</p>
+</footer>
+<script type="module" src="js/invoice.js"></script>
+</body>
+</html>

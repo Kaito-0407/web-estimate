@@ -1,35 +1,13 @@
 import { calculate, yen, hrs, RECOMMENDED } from './calc.js';
 import { PRESETS, stateFromPreset } from './presets.js';
 import { renderAffiliate } from './affiliate.js';
+import { KEY, defaults, loadEstimate, writeJSON } from './store.js';
 
-const KEY = 'web-estimate:v1';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function defaults() {
-  return stateFromPreset('corporate_wp', {
-    client: '', subject: 'Webサイト制作', issuer: '', invoiceNo: '',
-    date: today(), validDays: 30, dayRate: 50000, hoursPerDay: 8, taxRate: 10, showHours: false,
-  });
-}
-
-function load() {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && Array.isArray(s.items)) return { ...defaults(), ...s };
-  } catch (_) { /* 保存できない環境でも動かす */ }
-  return defaults();
-}
-
-let state = load();
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { /* noop */ }
-}
+let state = loadEstimate();
+function save() { writeJSON(KEY, state); }
 
 // ---- 入力欄 ----
 const fields = ['client', 'subject', 'issuer', 'invoiceNo', 'date', 'validDays', 'dayRate', 'hoursPerDay', 'sepRate', 'parRate', 'bufRate', 'preDays'];

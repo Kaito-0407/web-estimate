@@ -7,6 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { calculate } from '../js/calc.js';
 import { PRESETS, stateFromPreset } from '../js/presets.js';
+import { invoiceMissing, invoiceWarnings } from '../js/invoice-core.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -40,6 +41,16 @@ const near = (a, b) => Math.abs(a - b) < 1e-6;
   ok(calculate({ ...wp, dayRate: 1, hoursPerDay: 8 }).warnings.some((w) => w.includes('24〜40時間')), 'WPテンプレ量産が16h未満で警告が出る');
 }
 
+// ---- 1b. 請求書の記載事項（国税庁 No.6625） ----
+{
+  const est = { ...stateFromPreset('lp'), client: 'A社', issuer: '山田', invoiceNo: 'T1234567890123' };
+  ok(invoiceMissing(est, { txDate: '2026-12-01' }).length === 0 && invoiceWarnings(est, { txDate: '2026-12-01' }).length === 0, '請求書：記載事項がそろえば警告なし');
+  const w = invoiceWarnings({ ...est, invoiceNo: '' }, { txDate: '2026-12-01' });
+  ok(w.length === 1 && w[0].includes('適格請求書（インボイス）の要件を満たしません'), '請求書：登録番号が空なら要件を満たさない旨');
+  const m = invoiceMissing({ items: [{ name: '' }] }, {});
+  ok(['発行者の氏名・名称', '登録番号', '取引年月日', '取引内容（明細）', '宛名（交付を受ける事業者の名称）'].every((x) => m.includes(x)), `請求書：未入力の記載事項を列挙（${m.length}件）`);
+}
+
 // ---- 2/3. 画面と印刷 ----
 // 本番（Cloudflare Pages の _headers）と同じ CSP をかけて確かめる
 const CSP = fs.readFileSync(path.join(ROOT, '_headers'), 'utf-8').match(/Content-Security-Policy:\s*(.+)/)[1].trim();
@@ -54,7 +65,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 try {
   for (const [name, vp] of [['PC', { width: 1280, height: 900 }], ['スマホ', { width: 375, height: 800 }]]) {
-    for (const page_ of ['/', '/guide/buffer.html', '/guide/items.html', '/guide/silent-deficit.html', '/guide/progress.html', '/guide/maintenance.html']) {
+    for (const page_ of ['/', '/invoice.html', '/guide/buffer.html', '/guide/items.html', '/guide/silent-deficit.html', '/guide/progress.html', '/guide/maintenance.html']) {
       const ctx = await browser.newContext({ viewport: vp });
       const page = await ctx.newPage();
       const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -62,6 +73,7 @@ try {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       ok(over <= 0 && errs.length === 0, `${name} ${page_}：横はみ出し${over}px、JSエラー${errs.length}件 ${errs.join(' | ')}`);
       if (page_ === '/') await page.screenshot({ path: path.join(OUT, `${name === 'PC' ? 'pc' : 'sp'}.png`), fullPage: true });
+      if (page_ === '/invoice.html') await page.screenshot({ path: path.join(OUT, `invoice-${name === 'PC' ? 'pc' : 'sp'}.png`), fullPage: true });
       await ctx.close();
     }
   }
@@ -99,6 +111,25 @@ try {
   await page.reload(); await page.waitForLoadState('networkidle');
   ok((await page.inputValue('#f-client')) === '株式会社テスト' && (await page.inputValue('#f-parRate')) === '0', '再読み込み後も入力が残る（ブラウザ内保存）');
   ok((await page.textContent('#sheet')).includes('株式会社テスト 御中'), '見積書に宛名が反映');
+  // 請求書：見積書の入力を引き継ぐ
+  const ip = await ctx.newPage();
+  const ierrs = []; ip.on('pageerror', (e) => ierrs.push(e.message));
+  await ip.goto(base + '/invoice.html'); await ip.waitForLoadState('networkidle');
+  const iSheet = await ip.textContent('#sheet');
+  const estTotal = (await page.textContent('#sum .big')).trim();
+  ok(iSheet.includes('株式会社テスト 御中') && iSheet.includes('請求書') && (await ip.textContent('#total')).trim() === estTotal, `請求書に見積書の宛名と金額（${estTotal}）を引き継ぐ`);
+  ok((await ip.textContent('#warn')).includes('要件を満たしません'), '請求書：登録番号が空なら画面に表示');
+  await ip.fill('#f-invoiceNo', 'T1234567890123'); await ip.fill('#f-issuer', '山田デザイン'); await ip.fill('#f-bank', '〇〇銀行 本店 普通 1234567');
+  const iw = await ip.textContent('#warn');
+  ok(iw.includes('そろっています') && (await ip.textContent('#sheet')).includes('登録番号：T1234567890123') && (await ip.textContent('#sheet')).includes('お振込先'), '請求書：必要事項を入れると警告が消え、登録番号・振込先が載る');
+  await ip.emulateMedia({ media: 'print' });
+  const ipdf = await ip.pdf({ format: 'A4', path: path.join(OUT, 'invoice.pdf'), preferCSSPageSize: true });
+  const ipages = (ipdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  ok(ipages >= 1 && ipages <= 2 && ierrs.length === 0, `請求書の印刷用PDFが${ipages}ページ、JSエラー${ierrs.length}件`);
+  await ip.screenshot({ path: path.join(OUT, 'invoice-print.png'), fullPage: true });
+  await ip.close();
+  await page.reload(); await page.waitForLoadState('networkidle');
+  ok((await page.inputValue('#f-invoiceNo')) === 'T1234567890123', '請求書で入れた登録番号が見積書にも反映');
   await page.emulateMedia({ media: 'print' });
   const pdf = await page.pdf({ format: 'A4', path: path.join(OUT, 'estimate.pdf'), preferCSSPageSize: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
