@@ -65,7 +65,8 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 try {
   for (const [name, vp] of [['PC', { width: 1280, height: 900 }], ['スマホ', { width: 375, height: 800 }]]) {
-    for (const page_ of ['/', '/invoice.html', '/guide/buffer.html', '/guide/items.html', '/guide/silent-deficit.html', '/guide/progress.html', '/guide/maintenance.html']) {
+    for (const page_ of ['/', '/invoice.html', '/guide/buffer.html', '/guide/items.html', '/guide/silent-deficit.html', '/guide/progress.html', '/guide/maintenance.html',
+      '/guide/writing.html', '/guide/payment-terms.html', '/guide/invoice-number.html', '/guide/lp.html', '/guide/estimate-vs-invoice.html']) {
       const ctx = await browser.newContext({ viewport: vp });
       const page = await ctx.newPage();
       const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -76,6 +77,27 @@ try {
       if (page_ === '/invoice.html') await page.screenshot({ path: path.join(OUT, `invoice-${name === 'PC' ? 'pc' : 'sp'}.png`), fullPage: true });
       await ctx.close();
     }
+  }
+  // 解説ページ（請求まわり）：PR枠が affiliate.js のデータで表示される。内部リンクの切れもない
+  {
+    const gctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
+    const gp = await gctx.newPage();
+    for (const g of ['payment-terms', 'invoice-number', 'estimate-vs-invoice']) {
+      await gp.goto(base + `/guide/${g}.html`); await gp.waitForLoadState('networkidle');
+      ok(await gp.$eval('#affiliate', (e) => !e.hidden && e.textContent.includes('PR（広告）') && e.querySelectorAll('a[rel="sponsored nofollow noopener"]').length >= 1), `/guide/${g}：PR枠がPR表示つきで出る`);
+    }
+    const broken = [];
+    for (const g of ['writing', 'payment-terms', 'invoice-number', 'lp', 'estimate-vs-invoice']) {
+      await gp.goto(base + `/guide/${g}.html`);
+      const hrefs = await gp.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => !/^(https?:|#|mailto:)/.test(h)));
+      for (const h of hrefs) {
+        let f = path.resolve(ROOT, 'guide', h.split('#')[0]);
+        if (f === ROOT || f === ROOT + path.sep) f = path.join(ROOT, 'index.html'); else if (!path.extname(f)) f += '.html';
+        if (!fs.existsSync(f)) broken.push(`${g}→${h}`);
+      }
+    }
+    ok(broken.length === 0, `新しい解説ページの内部リンク切れなし（${broken.join(', ') || 'なし'}）`);
+    await gctx.close();
   }
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();

@@ -99,6 +99,7 @@ button.ghost { color: var(--t2); }
 .article .lead { color: var(--t2); }
 .note-links { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
 .note-links .note { margin: 0 0 8px; }
+.article .affiliate { margin: 24px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; }
 
 /* 請求書 */
 label.wide { margin-top: 10px; }
