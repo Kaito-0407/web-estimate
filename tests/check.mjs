@@ -90,7 +90,7 @@ try {
   await page.screenshot({ path: path.join(OUT, 'maintenance.png'), fullPage: true });
   page.once('dialog', (d) => d.accept());
   await page.selectOption('#f-preset', 'corporate_wp');
-  ok(await page.$eval('#affiliate', (e) => e.hidden), 'アフィリエイト枠：リンク未設定のあいだは非表示');
+  ok(await page.$eval('#affiliate', (e) => !e.hidden && e.textContent.includes('PR（広告）') && e.querySelectorAll('a[rel~="sponsored"]').length >= 1), 'アフィリエイト枠：PR表示つきで表示');
   // 計算結果（追従する欄）が、どのスクロール位置でも入力欄・プレビューに重ならない
   let overlapAt = [];
   const maxY = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
