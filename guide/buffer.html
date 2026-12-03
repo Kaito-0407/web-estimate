@@ -6,50 +6,126 @@
 <title>工数見積もりのバッファの目安｜「並列稼働の調整」と「リスク対応」を分ける</title>
 <meta name="description" content="Web制作の工数見積もりで、バッファを何%見込むかの目安。統合テスト・修正（20〜25%）、並列稼働の調整（15〜20%）、リスク対応（10〜15%）を分けて積む理由と計算例。">
 <link rel="canonical" href="https://estimate.k-web-lab.com/guide/buffer">
-<link rel="stylesheet" href="../css/style.css">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Web制作の見積書メーカー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="工数見積もりのバッファの目安｜「並列稼働の調整」と「リスク対応」を分ける">
+<meta property="og:description" content="Web制作の工数見積もりで、バッファを何%見込むかの目安。統合テスト・修正（20〜25%）、並列稼働の調整（15〜20%）、リスク対応（10〜15%）を分けて積む理由と計算例。">
+<meta property="og:url" content="https://estimate.k-web-lab.com/guide/buffer">
+<meta property="og:image" content="https://estimate.k-web-lab.com/img/og/buffer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工数見積もりのバッファの目安｜「並列稼働の調整」と「リスク対応」を分ける">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="工数見積もりのバッファの目安｜「並列稼働の調整」と「リスク対応」を分ける">
+<meta name="twitter:description" content="Web制作の工数見積もりで、バッファを何%見込むかの目安。統合テスト・修正（20〜25%）、並列稼働の調整（15〜20%）、リスク対応（10〜15%）を分けて積む理由と計算例。">
+<meta name="twitter:image" content="https://estimate.k-web-lab.com/img/og/buffer.png">
+<meta property="article:modified_time" content="2026-12-03">
+<link rel="stylesheet" href="/css/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"工数見積もりのバッファの目安：1本の「15%」にまとめない","description":"Web制作の工数見積もりで、バッファを何%見込むかの目安。統合テスト・修正（20〜25%）、並列稼働の調整（15〜20%）、リスク対応（10〜15%）を分けて積む理由と計算例。","dateModified":"2026-12-03","image":"https://estimate.k-web-lab.com/img/og/buffer.png","inLanguage":"ja","mainEntityOfPage":"https://estimate.k-web-lab.com/guide/buffer","publisher":{"@type":"Organization","name":"Web制作の見積書メーカー","url":"https://estimate.k-web-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://estimate.k-web-lab.com/"},{"@type":"ListItem","position":2,"name":"解説","item":"https://estimate.k-web-lab.com/guide/"},{"@type":"ListItem","position":3,"name":"バッファの目安","item":"https://estimate.k-web-lab.com/guide/buffer"}]}]}</script>
 </head>
-<body>
-<header class="site"><p><a href="../">← Web制作の見積書メーカー</a></p></header>
-<article class="article">
+<body class="gd">
+<a class="g-skip" href="#main">本文へ移動</a>
+<header class="g-site">
+  <div class="g-site-in">
+    <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span><span class="g-brand-pre">Web制作の</span>見積書メーカー</span></a>
+    <nav class="g-nav" aria-label="サイト内"><a href="/">ツール</a><a href="/invoice">請求書</a><a href="/guide/">解説一覧</a></nav>
+    <a class="g-btn g-btn-head" href="/">無料で見積書を作る</a>
+  </div>
+</header>
+<main id="main" class="g-main">
+<div class="g-hero">
+<nav class="g-crumb" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/guide/">解説</a></li><li><span aria-current="page">バッファの目安</span></li></ol></nav>
 <h1>工数見積もりのバッファの目安：1本の「15%」にまとめない</h1>
-<p class="lead">バッファを「全体の15%」のように1本で乗せる見積もりは、複数人や複数案件で並行して動いた瞬間に足りなくなります。性質の違う3つを分けて積むのが目安です。</p>
-
-<h2>3つに分けて積む</h2>
-<table>
-<thead><tr><th>層</th><th>何のためか</th><th>目安</th></tr></thead>
+<p class="g-lead">バッファを「全体の15%」のように1本で乗せる見積もりは、複数人や複数案件で並行して動いた瞬間に足りなくなります。性質の違う3つを分けて積むのが目安です。</p>
+<p class="g-meta"><span>更新日 <time datetime="2026-12-03">2026年12月3日</time></span><span>約2分で読めます</span></p>
+</div>
+<div class="g-layout">
+<article class="g-article">
+<section class="g-summary" aria-labelledby="sum-h">
+<h2 id="sum-h">この記事でわかること</h2>
+<ul><li>バッファを1本の「15%」にまとめると、並行して動いた時点で足りなくなる理由</li><li>統合テスト・修正（直接費の20〜25%）、並列稼働の調整（15〜20%）、リスク対応（10〜15%）の分け方</li><li>直接費200時間の計算例で、53時間が見積もりの外に出るしくみ</li></ul>
+</section>
+<figure class="g-fig"><a class="g-fig-a" href="/img/guide/buffer.webp" title="画像を拡大して見る"><picture><img src="/img/guide/buffer.webp" width="680" height="408" alt="見積書メーカーの計算結果。A 直接費200h、B 並列稼働の調整30h、C リスク対応23h、合計工数253h、Aだけで見積もった場合との差53h" fetchpriority="high" decoding="async"></picture></a><figcaption>記事の計算例（A 200時間、B 15%、C 10%）を見積書メーカーに入れた結果。Aだけなら200時間、3層で積むと253時間。</figcaption></figure>
+<nav class="g-toc g-toc-inline" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">3つに分けて積む</a></li><li><a href="#s2">BとCを分ける理由</a></li><li><a href="#s3">計算例</a></li><li><a href="#s4">実際にあったこと</a></li><li><a href="#s5">進捗は「工数の消化率」で見る</a></li></ol></nav>
+<div class="g-body">
+<!-- body -->
+<h2 id="s1">3つに分けて積む</h2>
+<div class="table-wrap"><table class="t-wide">
+<thead><tr><th class="nw">層</th><th class="nw">何のためか</th><th class="nw">目安</th></tr></thead>
 <tbody>
 <tr><td>統合テスト・修正対応</td><td>部品をつないだ後のテストと、先方確認後の修正。個々の実装をどれだけ丁寧にやっても発生する</td><td>直接費の20〜25%</td></tr>
 <tr><td>B 並列稼働の調整費</td><td>認識合わせ、レビュー待ち、手戻りの調整、案件の切り替え。人数や同時進行の案件数で増える</td><td>直接費の15〜20%</td></tr>
-<tr><td>C リスク対応費</td><td>個人のブレと想定外への保険</td><td>(直接費＋B)の10〜15%</td></tr>
+<tr><td class="nw">C リスク対応費</td><td>個人のブレと想定外への保険</td><td>(直接費＋B)の10〜15%</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>これとは別に、公開直前の検証として1〜2日を置きます。</p>
 
-<h2>BとCを分ける理由</h2>
-<p>Bは「並列で動かすこと」そのものにかかるコストで、Cは「想定外」への保険です。Bを空欄にして「Cを15%取っているから大丈夫」とすると、並列で動いた時点でCがBに食われ、本当の想定外が起きたときに何も残りません。<strong>Bは空欄にしない、Cで代わりにしない</strong>、がルールです。</p>
+<h2 id="s2">BとCを分ける理由</h2>
+<div class="callout callout-point"><p class="callout-h">ポイント</p><p>Bは「並列で動かすこと」そのものにかかるコストで、Cは「想定外」への保険です。Bを空欄にして「Cを15%取っているから大丈夫」とすると、並列で動いた時点でCがBに食われ、本当の想定外が起きたときに何も残りません。<strong>Bは空欄にしない、Cで代わりにしない</strong>、がルールです。</p></div>
 
-<h2>計算例</h2>
+<!-- mid-cta -->
+<aside class="g-cta-mid" aria-label="見積書メーカーの案内">
+<div class="g-cta-mid-text"><p class="g-cta-mid-h">見積書メーカー（無料・登録不要）</p><p>作業項目と工数を入れると、見落としやすい「統合テスト・修正」「並列稼働の調整」「リスク対応」を自動で積み上げ、見積書をPDFで保存できます。</p></div>
+<a class="g-btn" href="/">見積書メーカーを開く</a>
+</aside>
+<!-- /mid-cta -->
+<h2 id="s3">計算例</h2>
 <p>直接費（A）が200時間、B＝15%、C＝10%の場合（統合テスト・修正と公開前の検証は省略）：</p>
-<table>
+<div class="table-wrap"><table>
 <tbody>
-<tr><td>A 直接費</td><td>200時間</td></tr>
-<tr><td>B 並列稼働の調整費（200×15%）</td><td>30時間</td></tr>
-<tr><td>C リスク対応費（(200＋30)×10%）</td><td>23時間</td></tr>
-<tr><th>合計</th><th>253時間</th></tr>
+<tr><td class="nw">A 直接費</td><td class="nw">200時間</td></tr>
+<tr><td>B 並列稼働の調整費（200×15%）</td><td class="nw">30時間</td></tr>
+<tr><td>C リスク対応費（(200＋30)×10%）</td><td class="nw">23時間</td></tr>
+<tr><th class="nw">合計</th><th class="nw">253時間</th></tr>
 </tbody>
-</table>
+</table></div>
 <p>Aだけで見積もると200時間なので、53時間が見積もりの外に出ていたことになります。</p>
 
-<h2>実際にあったこと</h2>
+<h2 id="s4">実際にあったこと</h2>
 <p>このツールの作者は、見積もり192時間の受託案件で実績が317時間（1.65倍）になったことがあります。チームのキャパシティ内に収まったため納期は守れましたが、超過した125時間は請求できていませんでした。原因は、テンプレート1件あたりの工数の楽観、デバッグの過少見積もり、並列稼働のロスの未計上の3つで、どれも見積もりの式に入っていなかったものです。</p>
 
-<h2>進捗は「工数の消化率」で見る</h2>
+<h2 id="s5">進捗は「工数の消化率」で見る</h2>
 <p>見積もりを直しても、途中でズレに気づけなければ同じことが起きます。項目ごとに工数の消化率を記録し、50%で見積もりと照合、80%で残作業を見積もり直して追加費用を相談、100%を超えたら止めて判断する、という3つの線を決めておくと、追加費用の相談を「計画の変更」として話せるうちに動けます。</p>
 
 <p>この3層を明細に落とした例は<a href="lp">LP制作の見積もり項目</a>の計算例にあります。</p>
-
-<a class="cta" href="../">この3層で見積書を作る（無料・登録不要）</a>
+<!-- /body -->
+</div>
+<section class="g-cta-end" aria-labelledby="cta-h">
+<p class="g-eyebrow">無料・登録不要</p>
+<h2 id="cta-h">この3層で見積書を作る</h2>
+<p>作業項目と工数を入れると、見落としやすい工数を積み上げた見積書ができ、印刷からPDFで保存できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+<div class="g-cta-btns"><a class="g-btn g-btn-lg" href="/">無料で見積書を作る</a></div>
+</section>
 <!-- note-links --><section class="note-links"><h2>筆者の本とnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の案件での記録です。</p><ul><li><a href="https://www.amazon.co.jp/dp/B0H85K6DXJ" rel="noopener" target="_blank">Kindle本『Web制作の見積もりで赤字を出さない』</a>（有料・500円。このサイトの見積もりの考え方を1冊にまとめた本）</li><li><a href="https://note.com/mtgc_kaito0407/n/n8e771776d545" rel="noopener" target="_blank">「ディレクション費15%乗せてるから大丈夫」が危ない。300時間の案件で79.5〜114時間が見積もりの外に出る理由</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n7bbb7faba03e" rel="noopener" target="_blank">見積192時間の案件が317時間になった。納期は守ったのに、約80万円ぶんタダ働きしていた話</a>（有料・500円）</li></ul></section><!-- /note-links -->
 </article>
+<aside class="g-side" aria-label="目次とツールの案内">
+<div class="g-side-in">
+<nav class="g-toc" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">3つに分けて積む</a></li><li><a href="#s2">BとCを分ける理由</a></li><li><a href="#s3">計算例</a></li><li><a href="#s4">実際にあったこと</a></li><li><a href="#s5">進捗は「工数の消化率」で見る</a></li></ol></nav>
+<div class="g-side-cta"><p class="g-side-cta-h">Web制作の見積書メーカー</p><p>無料・登録不要。入力内容は外部に送信されません。</p><a class="g-btn" href="/">無料で見積書を作る</a></div>
+</div>
+</aside>
+</div>
+<section class="g-related" aria-labelledby="rel-h">
+<h2 id="rel-h">関連する解説</h2>
+<ul class="g-cards"><li><a class="g-card" href="/guide/lp"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">LP制作の見積もり項目</span><span class="g-card-d">LPを項目に分けて見積もる方法と、ひな形「LP（1ページ）」の計算例。</span><span class="g-card-m">約3分</span></a></li><li><a class="g-card" href="/guide/items"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">Web制作の見積もり項目</span><span class="g-card-d">WordPressを「初期設計1式＋量産×件数」に分け、テスト・修正を別の行にする理由。</span><span class="g-card-m">約2分</span></a></li><li><a class="g-card" href="/guide/silent-deficit"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">「破綻しない赤字」に気づく方法</span><span class="g-card-d">見積192時間→実績317時間の事例と、評価軸を「請求できているか」に変える振り返り方。</span><span class="g-card-m">約2分</span></a></li><li><a class="g-card" href="/guide/progress"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">進捗は「工数の消化率」で見る</span><span class="g-card-d">項目ごとの工数の消化率を見て、50%で照合、80%で相談、100%超で止める。</span><span class="g-card-m">約2分</span></a></li></ul>
+<p class="g-related-all"><a href="/guide/">解説一覧を見る</a></p>
+</section>
+</main>
+<footer class="g-foot">
+  <div class="g-foot-in">
+    <div class="g-foot-about">
+      <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span>Web制作の見積書メーカー</span></a>
+      <p>Web制作の見積書を、無料・登録不要でブラウザだけで作成できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+    </div>
+    <nav class="g-foot-nav" aria-label="フッター">
+      <a href="/">見積書メーカー</a><a href="/invoice">請求書作成</a><a href="/guide/">解説一覧</a>
+    </nav>
+  </div>
+  <p class="g-foot-note">このツールの計算結果は目安です。最終的な金額は、案件の条件に合わせてご判断ください。</p>
+</footer>
 </body>
 </html>

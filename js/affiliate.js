@@ -10,10 +10,17 @@ export const AFFILIATE = {
   ],
 };
 
-export function renderAffiliate(el) {
+// cards: true で、解説ページ用のカード型（1件ずつ全体がリンク）で出す
+export function renderAffiliate(el, { cards = false } = {}) {
   if (!el || !AFFILIATE.links.length) { if (el) el.hidden = true; return; }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   el.hidden = false;
+  const pixel = (l) => (l.pixel ? `<img src="${esc(l.pixel)}" width="1" height="1" alt="" loading="lazy">` : '');
+  if (cards) {
+    el.innerHTML = `<p class="pr-label">PR（広告）</p><h3 class="pr-h">${esc(AFFILIATE.heading)}</h3><ul class="pr-list">${AFFILIATE.links.map((l) =>
+      `<li><a class="pr-item" href="${esc(l.href)}" rel="sponsored nofollow noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank"><span class="pr-name">${esc(l.name)}</span><span class="pr-text">${esc(l.text)}</span></a>${pixel(l)}</li>`).join('')}</ul>`;
+    return;
+  }
   el.innerHTML = `<p class="pr-label">PR（広告）</p><h3>${esc(AFFILIATE.heading)}</h3><ul>${AFFILIATE.links.map((l) =>
-    `<li><a href="${esc(l.href)}" rel="sponsored nofollow noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank">${esc(l.name)}</a>：${esc(l.text)}${l.pixel ? `<img src="${esc(l.pixel)}" width="1" height="1" alt="" loading="lazy">` : ''}</li>`).join('')}</ul>`;
+    `<li><a href="${esc(l.href)}" rel="sponsored nofollow noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank">${esc(l.name)}</a>：${esc(l.text)}${pixel(l)}</li>`).join('')}</ul>`;
 }

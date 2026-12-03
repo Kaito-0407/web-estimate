@@ -1,0 +1,73 @@
+{
+ "buffer": {
+  "src": "/img/guide/buffer.webp",
+  "w": 1360,
+  "h": 816
+ },
+ "items": {
+  "src": "/img/guide/items.webp",
+  "w": 1360,
+  "h": 1570
+ },
+ "maintenance": {
+  "src": "/img/guide/maintenance.webp",
+  "w": 1360,
+  "h": 1570
+ },
+ "writing": {
+  "src": "/img/guide/writing.webp",
+  "w": 1360,
+  "h": 1704
+ },
+ "payment-terms": {
+  "src": "/img/guide/payment-terms.webp",
+  "w": 1360,
+  "h": 534
+ },
+ "lp": {
+  "src": "/img/guide/lp.webp",
+  "w": 1360,
+  "h": 1570
+ },
+ "invoice-number": {
+  "src": "/img/guide/invoice-number.webp",
+  "w": 1360,
+  "h": 1716
+ },
+ "estimate-vs-invoice": {
+  "src": "/img/guide/estimate-vs-invoice.webp",
+  "w": 2768,
+  "h": 614,
+  "narrow": {
+   "src": "/img/guide/estimate-vs-invoice-narrow.webp",
+   "w": 1360,
+   "h": 1204
+  }
+ },
+ "progress": {
+  "svg": true,
+  "wide": {
+   "src": "/img/guide/progress-wide.svg",
+   "w": 680,
+   "h": 196
+  },
+  "narrow": {
+   "src": "/img/guide/progress-narrow.svg",
+   "w": 340,
+   "h": 360
+  }
+ },
+ "silent-deficit": {
+  "svg": true,
+  "wide": {
+   "src": "/img/guide/silent-deficit-wide.svg",
+   "w": 680,
+   "h": 194
+  },
+  "narrow": {
+   "src": "/img/guide/silent-deficit-narrow.svg",
+   "w": 340,
+   "h": 250
+  }
+ }
+}

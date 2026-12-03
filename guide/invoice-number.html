@@ -6,85 +6,149 @@
 <title>インボイス対応の見積書・請求書｜登録番号の書き方と記載事項（Web制作向け）</title>
 <meta name="description" content="インボイス制度の登録番号（T＋13桁）を見積書・請求書のどこにどう書くか。適格請求書の6つの記載事項をWeb制作の請求書に当てはめた例と、消費税の端数処理（1枚につき税率ごとに1回）の注意点。">
 <link rel="canonical" href="https://estimate.k-web-lab.com/guide/invoice-number">
-<link rel="stylesheet" href="../css/style.css">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Web制作の見積書メーカー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="インボイス対応の見積書・請求書｜登録番号の書き方と記載事項（Web制作向け）">
+<meta property="og:description" content="インボイス制度の登録番号（T＋13桁）を見積書・請求書のどこにどう書くか。適格請求書の6つの記載事項をWeb制作の請求書に当てはめた例と、消費税の端数処理（1枚につき税率ごとに1回）の注意点。">
+<meta property="og:url" content="https://estimate.k-web-lab.com/guide/invoice-number">
+<meta property="og:image" content="https://estimate.k-web-lab.com/img/og/invoice-number.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="インボイス対応の見積書・請求書｜登録番号の書き方と記載事項（Web制作向け）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="インボイス対応の見積書・請求書｜登録番号の書き方と記載事項（Web制作向け）">
+<meta name="twitter:description" content="インボイス制度の登録番号（T＋13桁）を見積書・請求書のどこにどう書くか。適格請求書の6つの記載事項をWeb制作の請求書に当てはめた例と、消費税の端数処理（1枚につき税率ごとに1回）の注意点。">
+<meta name="twitter:image" content="https://estimate.k-web-lab.com/img/og/invoice-number.png">
+<meta property="article:modified_time" content="2026-12-03">
+<link rel="stylesheet" href="/css/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"インボイス対応の見積書・請求書：登録番号の書き方と記載事項","description":"インボイス制度の登録番号（T＋13桁）を見積書・請求書のどこにどう書くか。適格請求書の6つの記載事項をWeb制作の請求書に当てはめた例と、消費税の端数処理（1枚につき税率ごとに1回）の注意点。","dateModified":"2026-12-03","image":"https://estimate.k-web-lab.com/img/og/invoice-number.png","inLanguage":"ja","mainEntityOfPage":"https://estimate.k-web-lab.com/guide/invoice-number","publisher":{"@type":"Organization","name":"Web制作の見積書メーカー","url":"https://estimate.k-web-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://estimate.k-web-lab.com/"},{"@type":"ListItem","position":2,"name":"解説","item":"https://estimate.k-web-lab.com/guide/"},{"@type":"ListItem","position":3,"name":"インボイス登録番号","item":"https://estimate.k-web-lab.com/guide/invoice-number"}]}]}</script>
 </head>
-<body>
-<header class="site"><p><a href="../">← Web制作の見積書メーカー</a></p></header>
-<article class="article">
+<body class="gd">
+<a class="g-skip" href="#main">本文へ移動</a>
+<header class="g-site">
+  <div class="g-site-in">
+    <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span><span class="g-brand-pre">Web制作の</span>見積書メーカー</span></a>
+    <nav class="g-nav" aria-label="サイト内"><a href="/">ツール</a><a href="/invoice">請求書</a><a href="/guide/">解説一覧</a></nav>
+    <a class="g-btn g-btn-head" href="/">無料で見積書を作る</a>
+  </div>
+</header>
+<main id="main" class="g-main">
+<div class="g-hero">
+<nav class="g-crumb" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/guide/">解説</a></li><li><span aria-current="page">インボイス登録番号</span></li></ol></nav>
 <h1>インボイス対応の見積書・請求書：登録番号の書き方と記載事項</h1>
-<p class="lead">インボイス制度（適格請求書等保存方式）に登録している場合、請求書には登録番号などの決まった事項を書く必要があります。Web制作の請求書に当てはめて、どこに何を書くかを整理します。</p>
-
-<h2>登録番号の形</h2>
-<p>登録番号は、アルファベットの「T」と13桁の数字です。</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>事業者</th><th>登録番号の構成</th></tr></thead>
-<tbody>
-<tr><td>法人</td><td>T＋法人番号（13桁）</td></tr>
-<tr><td>個人事業者など</td><td>T＋13桁の数字（マイナンバーは使われません）</td></tr>
-</tbody>
-</table>
+<p class="g-lead">インボイス制度（適格請求書等保存方式）に登録している場合、請求書には登録番号などの決まった事項を書く必要があります。Web制作の請求書に当てはめて、どこに何を書くかを整理します。</p>
+<p class="g-meta"><span>更新日 <time datetime="2026-12-03">2026年12月3日</time></span><span>約4分で読めます</span></p>
 </div>
+<div class="g-layout">
+<article class="g-article">
+<section class="g-summary" aria-labelledby="sum-h">
+<h2 id="sum-h">この記事でわかること</h2>
+<ul><li>登録番号（T＋13桁）の形と、請求書のどこに書くか</li><li>適格請求書の6つの記載事項を、Web制作の請求書に当てはめた例</li><li>消費税の端数処理は「1枚につき税率ごとに1回」</li></ul>
+</section>
+<nav class="g-toc g-toc-inline" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">登録番号の形</a></li><li><a href="#s2">請求書（適格請求書）の記載事項</a></li><li><a href="#s3">見積書にも登録番号は書くべきか</a></li><li><a href="#s4">消費税の端数処理は「1枚につき税率ごとに1回」</a></li><li><a href="#s5">取引先の登録番号を確かめる</a></li><li><a href="#s6">登録していない場合</a></li></ol></nav>
+<div class="g-body">
+<!-- body -->
+<h2 id="s1">登録番号の形</h2>
+<p>登録番号は、アルファベットの「T」と13桁の数字です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="nw">事業者</th><th class="nw">登録番号の構成</th></tr></thead>
+<tbody>
+<tr><td class="nw">法人</td><td>T＋法人番号（13桁）</td></tr>
+<tr><td class="nw">個人事業者など</td><td>T＋13桁の数字（マイナンバーは使われません）</td></tr>
+</tbody>
+</table></div>
 <p>書くときは「登録番号：T1234567890123」のように、発行者の名前・住所の近くに置くのが一般的です。番号は登録の通知に書かれたとおりに写します。1桁違うだけで、取引先が公表サイトで確認できなくなります。</p>
 <p class="note">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm" rel="noopener" target="_blank">国税庁 No.6498 適格請求書等保存方式（インボイス制度）</a></p>
 
-<h2>請求書（適格請求書）の記載事項</h2>
+<h2 id="s2">請求書（適格請求書）の記載事項</h2>
 <p>国税庁のタックスアンサーでは、適格請求書の記載事項として次の6つが挙げられています。右の列は、Web制作の請求書での書き方の例です。</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>記載事項</th><th>Web制作の請求書での例</th></tr></thead>
+<div class="table-wrap"><table>
+<thead><tr><th class="nw">記載事項</th><th>Web制作の請求書での例</th></tr></thead>
 <tbody>
 <tr><td>書類作成者の氏名または名称および登録番号</td><td>山田デザイン　登録番号：T1234567890123</td></tr>
-<tr><td>取引年月日</td><td>納品日（役務の提供日）。月ごとの保守なら「2026年12月分」のように期間で</td></tr>
-<tr><td>取引内容</td><td>明細の項目名（例：テンプレート量産 6件、お問い合わせフォーム 1式）</td></tr>
+<tr><td class="nw">取引年月日</td><td>納品日（役務の提供日）。月ごとの保守なら「2026年12月分」のように期間で</td></tr>
+<tr><td class="nw">取引内容</td><td>明細の項目名（例：テンプレート量産 6件、お問い合わせフォーム 1式）</td></tr>
 <tr><td>税率ごとに区分して合計した対価の額（税抜または税込）と適用税率</td><td>10%対象 500,000円（税抜）</td></tr>
 <tr><td>税率ごとに区分した消費税額等</td><td>消費税（10%）50,000円</td></tr>
 <tr><td>書類の交付を受ける事業者の氏名または名称</td><td>株式会社○○ 御中</td></tr>
 </tbody>
-</table>
-</div>
-<p>Web制作は通常すべて10%の取引なので、「10%対象」の行が1つになります。</p>
+</table></div>
+<div class="callout callout-point"><p class="callout-h">ポイント</p><p>Web制作は通常すべて10%の取引なので、「10%対象」の行が1つになります。</p></div>
 <p class="note">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" rel="noopener" target="_blank">国税庁 No.6625 適格請求書等の記載事項</a></p>
 
-<h2>見積書にも登録番号は書くべきか</h2>
+<!-- fig:start -->
+<figure class="g-fig"><a class="g-fig-a" href="/img/guide/invoice-number.webp" title="画像を拡大して見る"><picture><img src="/img/guide/invoice-number.webp" width="680" height="858" alt="請求書ページで作った請求書。発行者の名前の下に登録番号T1234567890123、取引年月日、お支払期限、10%対象の金額と消費税、お振込先が並ぶ" loading="lazy" decoding="async"></picture></a><figcaption>請求書ページで作った請求書の例（発行者名・登録番号は記事中の例）。登録番号は発行者の名前の近くに置く。</figcaption></figure>
+<!-- fig:end -->
+<h2 id="s3">見積書にも登録番号は書くべきか</h2>
 <p>上の記載事項は、請求書など取引の対価を受け取るときの書類についての決まりです。見積書に登録番号を載せるかどうかは任意で、このツールでも任意の欄にしています。</p>
 <p>それでも見積書の段階で載せておくと、取引先は「この相手は登録事業者か」を発注前に確認できます。登録の有無で取引先側の税の扱いが変わるため、あとから聞かれるより、最初から書いておくほうがやりとりが一度で済みます。</p>
 
-<h2>消費税の端数処理は「1枚につき税率ごとに1回」</h2>
+<!-- mid-cta -->
+<aside class="g-cta-mid" aria-label="請求書作成の案内">
+<div class="g-cta-mid-text"><p class="g-cta-mid-h">請求書作成（無料・登録不要）</p><p>見積書メーカーの明細をそのまま請求書にして、印刷からPDFで保存できます。適格請求書（インボイス）の記載事項の不足も表示します。</p></div>
+<a class="g-btn" href="/invoice">請求書を作る</a>
+</aside>
+<!-- /mid-cta -->
+<h2 id="s4">消費税の端数処理は「1枚につき税率ごとに1回」</h2>
 <p>適格請求書の消費税額は、明細ごとに計算して切り捨てたものを合計するのではなく、税率ごとの合計額に対して1回だけ端数処理をします。切り捨て・切り上げ・四捨五入のどれを使うかは任意です。</p>
 <p>例（金額は説明用の例です）：明細が 12,345円・23,456円・34,567円（いずれも税抜・10%）の場合</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>計算のしかた</th><th>消費税額</th></tr></thead>
+<div class="table-wrap"><table>
+<thead><tr><th class="nw">計算のしかた</th><th class="nw">消費税額</th></tr></thead>
 <tbody>
 <tr><td>合計 70,368円 × 10% ＝ 7,036.8円 → 切り捨てて 7,036円</td><td>7,036円（正しい）</td></tr>
 <tr><td>明細ごとに 1,234円＋2,345円＋3,456円</td><td>7,035円（認められない計算）</td></tr>
 </tbody>
-</table>
-</div>
+</table></div>
 <p>見積書メーカーと請求書ページは、小計（税抜）に対して1回だけ税を計算し、1円未満を切り捨てています。</p>
 <p class="note">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf" rel="noopener" target="_blank">国税庁 インボイス制度に関するQ&amp;A 問57（消費税額等の端数処理）</a></p>
 
-<h2>取引先の登録番号を確かめる</h2>
+<h2 id="s5">取引先の登録番号を確かめる</h2>
 <p>登録番号が有効かどうかは、国税庁の<a href="https://www.invoice-kohyo.nta.go.jp/" rel="noopener" target="_blank">適格請求書発行事業者公表サイト</a>で番号を入れて検索できます。外注先から請求書を受け取る側になったときにも使えます。</p>
 
-<h2>登録していない場合</h2>
-<p>登録していない（登録番号がない）場合は、番号の欄を空けたまま請求書を出します。存在しない番号や他人の番号を書いてはいけません。このツールの請求書ページでは、登録番号が空のときに「適格請求書の要件を満たさない」旨を画面に表示します。</p>
+<h2 id="s6">登録していない場合</h2>
+<div class="callout callout-caution"><p class="callout-h">注意</p><p>登録していない（登録番号がない）場合は、番号の欄を空けたまま請求書を出します。存在しない番号や他人の番号を書いてはいけません。このツールの請求書ページでは、登録番号が空のときに「適格請求書の要件を満たさない」旨を画面に表示します。</p></div>
 <p>登録するかどうかは、売上の規模や取引先との関係で判断が分かれます。迷う場合は、税務署や税理士に相談してください。</p>
-
-<aside id="affiliate" class="affiliate" hidden></aside>
-
-<h2>関連する解説</h2>
-<ul>
-<li><a href="estimate-vs-invoice">見積書と請求書の違い</a></li>
-<li><a href="writing">Web制作の見積書の書き方（項目と備考の例文）</a></li>
-<li><a href="payment-terms">見積書の有効期限と支払条件の書き方</a></li>
-</ul>
-
-<a class="cta" href="../">登録番号入りの見積書を作る（無料・登録不要）</a>
-<p>見積書を作ったあとは、同じブラウザで<a href="../invoice">請求書ページ</a>を開くと、明細をそのまま請求書にできます。</p>
+<!-- /body -->
+</div>
+<section class="g-cta-end" aria-labelledby="cta-h">
+<p class="g-eyebrow">無料・登録不要</p>
+<h2 id="cta-h">登録番号入りの見積書を作る</h2>
+<p>作業項目と工数を入れると、見落としやすい工数を積み上げた見積書ができ、印刷からPDFで保存できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+<p>見積書を作ったあとは、同じブラウザで請求書ページを開くと、明細をそのまま請求書にできます。</p>
+<div class="g-cta-btns"><a class="g-btn g-btn-lg" href="/">無料で見積書を作る</a><a class="g-btn g-btn-sub g-btn-lg" href="/invoice">請求書を作る</a></div>
+</section>
+<aside id="affiliate" class="affiliate g-pr" hidden></aside>
 <!-- note-links --><section class="note-links"><h2>筆者の本とnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の案件での記録です。</p><ul><li><a href="https://www.amazon.co.jp/dp/B0H85K6DXJ" rel="noopener" target="_blank">Kindle本『Web制作の見積もりで赤字を出さない』</a>（有料・500円。このサイトの見積もりの考え方を1冊にまとめた本）</li><li><a href="https://note.com/mtgc_kaito0407/n/n8e771776d545" rel="noopener" target="_blank">「ディレクション費15%乗せてるから大丈夫」が危ない。300時間の案件で79.5〜114時間が見積もりの外に出る理由</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n7bbb7faba03e" rel="noopener" target="_blank">見積192時間の案件が317時間になった。納期は守ったのに、約80万円ぶんタダ働きしていた話</a>（有料・500円）</li></ul></section><!-- /note-links -->
 </article>
-<script type="module" src="../js/guide.js"></script>
+<aside class="g-side" aria-label="目次とツールの案内">
+<div class="g-side-in">
+<nav class="g-toc" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">登録番号の形</a></li><li><a href="#s2">請求書（適格請求書）の記載事項</a></li><li><a href="#s3">見積書にも登録番号は書くべきか</a></li><li><a href="#s4">消費税の端数処理は「1枚につき税率ごとに1回」</a></li><li><a href="#s5">取引先の登録番号を確かめる</a></li><li><a href="#s6">登録していない場合</a></li></ol></nav>
+<div class="g-side-cta"><p class="g-side-cta-h">Web制作の見積書メーカー</p><p>無料・登録不要。入力内容は外部に送信されません。</p><a class="g-btn" href="/">無料で見積書を作る</a><a class="g-side-link" href="/invoice">請求書を作る</a></div>
+</div>
+</aside>
+</div>
+<section class="g-related" aria-labelledby="rel-h">
+<h2 id="rel-h">関連する解説</h2>
+<ul class="g-cards"><li><a class="g-card" href="/guide/estimate-vs-invoice"><span class="g-card-cat">見積書・請求書の書き方</span><span class="g-card-t">見積書と請求書の違い</span><span class="g-card-d">出すタイミング・目的・書く項目の違いと、見積書を請求書にするときの書き換え。</span><span class="g-card-m">約3分</span></a></li><li><a class="g-card" href="/guide/writing"><span class="g-card-cat">見積書・請求書の書き方</span><span class="g-card-t">Web制作の見積書の書き方</span><span class="g-card-d">宛名・件名・有効期限・明細・備考など載せる項目と、備考の例文。</span><span class="g-card-m">約4分</span></a></li><li><a class="g-card" href="/guide/payment-terms"><span class="g-card-cat">見積書・請求書の書き方</span><span class="g-card-t">見積書の有効期限と支払条件の書き方</span><span class="g-card-d">有効期限の決め方と、締め日・支払日・着手金など支払条件の書き方の例。</span><span class="g-card-m">約4分</span></a></li></ul>
+<p class="g-related-all"><a href="/guide/">解説一覧を見る</a></p>
+</section>
+</main>
+<footer class="g-foot">
+  <div class="g-foot-in">
+    <div class="g-foot-about">
+      <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span>Web制作の見積書メーカー</span></a>
+      <p>Web制作の見積書を、無料・登録不要でブラウザだけで作成できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+    </div>
+    <nav class="g-foot-nav" aria-label="フッター">
+      <a href="/">見積書メーカー</a><a href="/invoice">請求書作成</a><a href="/guide/">解説一覧</a>
+    </nav>
+  </div>
+  <p class="g-foot-note">このツールの計算結果は目安です。最終的な金額は、案件の条件に合わせてご判断ください。</p>
+</footer>
+<script type="module" src="/js/guide.js"></script>
 </body>
 </html>

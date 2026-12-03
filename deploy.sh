@@ -3,15 +3,17 @@
 # 必要な環境変数: CLAUDFLARE_API_TOKEN（Pages:Edit 権限）
 set -euo pipefail
 cd "$(dirname "$0")"
+node tools/build_guides.mjs                # 解説ページを共通テンプレートで組み立てる
 python3 tools/note_links.py guide/*.html || true   # 関連する note 記事のリンクを最新にする（失敗しても公開は続ける）
 node tests/check.mjs                      # チェックが通らなければ公開しない
 DIST=$(mktemp -d)
-cp -r index.html invoice.html css js guide _headers robots.txt "$DIST"/
+cp -r index.html invoice.html css js guide img _headers robots.txt "$DIST"/
+rm -f "$DIST"/img/guide/manifest.json
 cp sitemap.xml "$DIST"/
 # キャッシュ対策：ドメイン全体の Browser Cache TTL（4時間）で CSS/JS が古いまま残るので、
 # 中身から作った版番号を URL に付ける（HTML は毎回再検証されるので、版が変われば新しい CSS/JS が読まれる）
 VER=$(cat css/*.css js/*.js | sha1sum | cut -c1-10)
-find "$DIST" -name '*.html' -exec sed -i -E "s#(href=\"[./]*css/style\.css)\"#\1?v=$VER\"#; s#(src=\"[./]*js/[a-z-]+\.js)\"#\1?v=$VER\"#" {} +
+find "$DIST" -name '*.html' -exec sed -i -E "s#(href=\"[./]*css/[a-z-]+\.css)\"#\1?v=$VER\"#; s#(src=\"[./]*js/[a-z-]+\.js)\"#\1?v=$VER\"#" {} +
 sed -i -E "s#from '\./([a-z-]+)\.js'#from './\1.js?v=$VER'#g" "$DIST"/js/*.js
 echo "asset version: $VER"
 cp ./*.txt "$DIST"/   # robots.txt と IndexNow のキーファイル

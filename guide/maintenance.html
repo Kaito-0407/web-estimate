@@ -6,36 +6,114 @@
 <title>保守・運用の見積もり｜作業ごとに最低単位を決めて安くなりすぎを防ぐ</title>
 <meta name="description" content="Web保守・運用の見積もりが安くなりすぎる問題への対策。IP制限・.htaccess修正・パッチ適用などの最低単位の目安と、データベース更新時の確認工数。">
 <link rel="canonical" href="https://estimate.k-web-lab.com/guide/maintenance">
-<link rel="stylesheet" href="../css/style.css">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Web制作の見積書メーカー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="保守・運用の見積もり｜作業ごとに最低単位を決めて安くなりすぎを防ぐ">
+<meta property="og:description" content="Web保守・運用の見積もりが安くなりすぎる問題への対策。IP制限・.htaccess修正・パッチ適用などの最低単位の目安と、データベース更新時の確認工数。">
+<meta property="og:url" content="https://estimate.k-web-lab.com/guide/maintenance">
+<meta property="og:image" content="https://estimate.k-web-lab.com/img/og/maintenance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="保守・運用の見積もり｜作業ごとに最低単位を決めて安くなりすぎを防ぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="保守・運用の見積もり｜作業ごとに最低単位を決めて安くなりすぎを防ぐ">
+<meta name="twitter:description" content="Web保守・運用の見積もりが安くなりすぎる問題への対策。IP制限・.htaccess修正・パッチ適用などの最低単位の目安と、データベース更新時の確認工数。">
+<meta name="twitter:image" content="https://estimate.k-web-lab.com/img/og/maintenance.png">
+<meta property="article:modified_time" content="2026-12-03">
+<link rel="stylesheet" href="/css/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"保守・運用の見積もりが安くなりすぎる問題：作業ごとに最低単位を決める","description":"Web保守・運用の見積もりが安くなりすぎる問題への対策。IP制限・.htaccess修正・パッチ適用などの最低単位の目安と、データベース更新時の確認工数。","dateModified":"2026-12-03","image":"https://estimate.k-web-lab.com/img/og/maintenance.png","inLanguage":"ja","mainEntityOfPage":"https://estimate.k-web-lab.com/guide/maintenance","publisher":{"@type":"Organization","name":"Web制作の見積書メーカー","url":"https://estimate.k-web-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://estimate.k-web-lab.com/"},{"@type":"ListItem","position":2,"name":"解説","item":"https://estimate.k-web-lab.com/guide/"},{"@type":"ListItem","position":3,"name":"保守・運用の見積もり","item":"https://estimate.k-web-lab.com/guide/maintenance"}]}]}</script>
 </head>
-<body>
-<header class="site"><p><a href="../">← Web制作の見積書メーカー</a></p></header>
-<article class="article">
+<body class="gd">
+<a class="g-skip" href="#main">本文へ移動</a>
+<header class="g-site">
+  <div class="g-site-in">
+    <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span><span class="g-brand-pre">Web制作の</span>見積書メーカー</span></a>
+    <nav class="g-nav" aria-label="サイト内"><a href="/">ツール</a><a href="/invoice">請求書</a><a href="/guide/">解説一覧</a></nav>
+    <a class="g-btn g-btn-head" href="/?preset=maintenance">無料で見積書を作る</a>
+  </div>
+</header>
+<main id="main" class="g-main">
+<div class="g-hero">
+<nav class="g-crumb" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/guide/">解説</a></li><li><span aria-current="page">保守・運用の見積もり</span></li></ol></nav>
 <h1>保守・運用の見積もりが安くなりすぎる問題：作業ごとに最低単位を決める</h1>
-<p class="lead">保守・運用の小さな作業は「すぐ終わるから」と安く受けがちです。作業ごとの最低単位を先に決めておくと、確認や切り戻しの時間まで含めて見積もれます。</p>
-
-<h2>作業ごとの最低単位の目安</h2>
-<table>
-<thead><tr><th>作業</th><th>最低単位の目安</th></tr></thead>
+<p class="g-lead">保守・運用の小さな作業は「すぐ終わるから」と安く受けがちです。作業ごとの最低単位を先に決めておくと、確認や切り戻しの時間まで含めて見積もれます。</p>
+<p class="g-meta"><span>更新日 <time datetime="2026-12-03">2026年12月3日</time></span><span>約2分で読めます</span></p>
+</div>
+<div class="g-layout">
+<article class="g-article">
+<section class="g-summary" aria-labelledby="sum-h">
+<h2 id="sum-h">この記事でわかること</h2>
+<ul><li>小さな作業ごとの最低単位の目安（IP制限0.5〜1人日、パッチの適用1人日など）</li><li>最低単位に、事前の確認・作業後の動作確認・切り戻しの時間を含める理由</li><li>データベースのアップデートで「全画面の確認」まで工数に含める理由</li></ul>
+</section>
+<nav class="g-toc g-toc-inline" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">作業ごとの最低単位の目安</a></li><li><a href="#s2">データベースのアップデートは「全画面の確認」まで</a></li><li><a href="#s3">このツールで見積もる</a></li></ol></nav>
+<div class="g-body">
+<!-- body -->
+<h2 id="s1">作業ごとの最低単位の目安</h2>
+<div class="table-wrap"><table>
+<thead><tr><th class="nw">作業</th><th class="nw">最低単位の目安</th></tr></thead>
 <tbody>
-<tr><td>IP制限の設定</td><td>0.5〜1人日</td></tr>
-<tr><td>.htaccessの修正</td><td>0.5人日</td></tr>
-<tr><td>不要ファイルの削除</td><td>0.5人日</td></tr>
-<tr><td>パッチの適用</td><td>1人日</td></tr>
+<tr><td class="nw">IP制限の設定</td><td class="nw">0.5〜1人日</td></tr>
+<tr><td>.htaccessの修正</td><td class="nw">0.5人日</td></tr>
+<tr><td>不要ファイルの削除</td><td class="nw">0.5人日</td></tr>
+<tr><td class="nw">パッチの適用</td><td class="nw">1人日</td></tr>
 </tbody>
-</table>
-<p>作業そのものは短くても、事前の確認、作業後の動作確認、問題が出たときの切り戻しまでが仕事に含まれます。最低単位は、その分を含めた数字として決めます。</p>
+</table></div>
+<div class="callout callout-point"><p class="callout-h">ポイント</p><p>作業そのものは短くても、事前の確認、作業後の動作確認、問題が出たときの切り戻しまでが仕事に含まれます。最低単位は、その分を含めた数字として決めます。</p></div>
 
-<h2>データベースのアップデートは「全画面の確認」まで</h2>
+<!-- mid-cta -->
+<aside class="g-cta-mid" aria-label="見積書メーカーの案内">
+<div class="g-cta-mid-text"><p class="g-cta-mid-h">見積書メーカー（無料・登録不要）</p><p>作業項目と工数を入れると、見落としやすい「統合テスト・修正」「並列稼働の調整」「リスク対応」を自動で積み上げ、見積書をPDFで保存できます。</p></div>
+<a class="g-btn" href="/?preset=maintenance">ひな形「保守・運用（作業ごとの見積もり）」で試す</a>
+</aside>
+<!-- /mid-cta -->
+<h2 id="s2">データベースのアップデートは「全画面の確認」まで</h2>
 <p>データベースのアップデートは、作業自体より確認が重くなります。全画面の表示と動作を確認する工数を、見積もりに含めます。確認を省くと、公開後に不具合が見つかったときの対応が、見積もり外の作業になります。</p>
 
-<h2>このツールで見積もる</h2>
+<h2 id="s3">このツールで見積もる</h2>
 <p>見積書メーカーのひな形「保守・運用（作業ごとの見積もり）」を選ぶと、上の作業が入力例として入ります。時間は案件に合わせて書き換えてください。</p>
+<!-- fig:start -->
+<figure class="g-fig"><a class="g-fig-a" href="/img/guide/maintenance.webp" title="画像を拡大して見る"><picture><img src="/img/guide/maintenance.webp" width="680" height="785" alt="ひな形「保守・運用（作業ごとの見積もり）」の見積書。IP制限の設定、.htaccess修正、不要ファイル削除、パッチ適用、データベースのアップデートが工数つきで並ぶ" loading="lazy" decoding="async"></picture></a><figcaption>ひな形「保守・運用（作業ごとの見積もり）」で作った見積書。作業ごとに行を分け、工数の列を出した例（時間は入力例）。</figcaption></figure>
+<!-- fig:end -->
 
 <p>保守の件名は「期間」と「範囲」がわかるように書きます。例は<a href="writing">Web制作の見積書の書き方</a>にあります。</p>
-
-<a class="cta" href="../">保守・運用の見積書を作る（無料・登録不要）</a>
+<!-- /body -->
+</div>
+<section class="g-cta-end" aria-labelledby="cta-h">
+<p class="g-eyebrow">無料・登録不要</p>
+<h2 id="cta-h">保守・運用の見積書を作る</h2>
+<p>作業項目と工数を入れると、見落としやすい工数を積み上げた見積書ができ、印刷からPDFで保存できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+<div class="g-cta-btns"><a class="g-btn g-btn-lg" href="/?preset=maintenance">無料で見積書を作る</a></div>
+</section>
 <!-- note-links --><section class="note-links"><h2>筆者の本とnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の案件での記録です。</p><ul><li><a href="https://www.amazon.co.jp/dp/B0H85K6DXJ" rel="noopener" target="_blank">Kindle本『Web制作の見積もりで赤字を出さない』</a>（有料・500円。このサイトの見積もりの考え方を1冊にまとめた本）</li><li><a href="https://note.com/mtgc_kaito0407/n/n8e771776d545" rel="noopener" target="_blank">「ディレクション費15%乗せてるから大丈夫」が危ない。300時間の案件で79.5〜114時間が見積もりの外に出る理由</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n7bbb7faba03e" rel="noopener" target="_blank">見積192時間の案件が317時間になった。納期は守ったのに、約80万円ぶんタダ働きしていた話</a>（有料・500円）</li></ul></section><!-- /note-links -->
 </article>
+<aside class="g-side" aria-label="目次とツールの案内">
+<div class="g-side-in">
+<nav class="g-toc" aria-label="目次"><p class="g-toc-h">目次</p><ol><li><a href="#s1">作業ごとの最低単位の目安</a></li><li><a href="#s2">データベースのアップデートは「全画面の確認」まで</a></li><li><a href="#s3">このツールで見積もる</a></li></ol></nav>
+<div class="g-side-cta"><p class="g-side-cta-h">Web制作の見積書メーカー</p><p>無料・登録不要。入力内容は外部に送信されません。</p><a class="g-btn" href="/?preset=maintenance">無料で見積書を作る</a></div>
+</div>
+</aside>
+</div>
+<section class="g-related" aria-labelledby="rel-h">
+<h2 id="rel-h">関連する解説</h2>
+<ul class="g-cards"><li><a class="g-card" href="/guide/items"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">Web制作の見積もり項目</span><span class="g-card-d">WordPressを「初期設計1式＋量産×件数」に分け、テスト・修正を別の行にする理由。</span><span class="g-card-m">約2分</span></a></li><li><a class="g-card" href="/guide/writing"><span class="g-card-cat">見積書・請求書の書き方</span><span class="g-card-t">Web制作の見積書の書き方</span><span class="g-card-d">宛名・件名・有効期限・明細・備考など載せる項目と、備考の例文。</span><span class="g-card-m">約4分</span></a></li><li><a class="g-card" href="/guide/buffer"><span class="g-card-cat">見積もりの考え方</span><span class="g-card-t">工数見積もりのバッファの目安</span><span class="g-card-d">統合テスト・修正、並列稼働の調整、リスク対応の3つに分けて積む目安と計算例。</span><span class="g-card-m">約2分</span></a></li></ul>
+<p class="g-related-all"><a href="/guide/">解説一覧を見る</a></p>
+</section>
+</main>
+<footer class="g-foot">
+  <div class="g-foot-in">
+    <div class="g-foot-about">
+      <a class="g-brand" href="/"><span class="g-mark" aria-hidden="true"></span><span>Web制作の見積書メーカー</span></a>
+      <p>Web制作の見積書を、無料・登録不要でブラウザだけで作成できます。入力内容はこのブラウザの中だけに保存され、外部には送信されません。</p>
+    </div>
+    <nav class="g-foot-nav" aria-label="フッター">
+      <a href="/">見積書メーカー</a><a href="/invoice">請求書作成</a><a href="/guide/">解説一覧</a>
+    </nav>
+  </div>
+  <p class="g-foot-note">このツールの計算結果は目安です。最終的な金額は、案件の条件に合わせてご判断ください。</p>
+</footer>
 </body>
 </html>

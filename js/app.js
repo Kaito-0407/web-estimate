@@ -1,7 +1,7 @@
 import { calculate, yen, hrs, RECOMMENDED } from './calc.js';
 import { PRESETS, stateFromPreset } from './presets.js';
 import { renderAffiliate } from './affiliate.js';
-import { KEY, defaults, loadEstimate, writeJSON } from './store.js';
+import { KEY, defaults, loadEstimate, readJSON, writeJSON } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -137,6 +137,16 @@ function renderSheet(r) {
     <p class="remarks">備考：金額は ${esc(Number(state.hoursPerDay) || 8)}時間を1人日として算出しています。仕様の追加・変更があった場合は、別途御見積いたします。</p>`;
 }
 
+// ?preset=lp のように、ひな形を指定して開ける（解説ページからのリンク用）。
+// 初めての人にはそのまま入れ、入力済みの作業項目があるときは確認してから置き換える
+function applyPresetParam() {
+  const key = new URLSearchParams(location.search).get('preset');
+  if (!key) return;
+  if (key in PRESETS && key !== state.preset && (!readJSON(KEY) || confirmReplace())) { state = stateFromPreset(key, state); save(); }
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+
+applyPresetParam();
 bindFields();
 renderItems();
 render();

@@ -15,6 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.CHECK_OUT || path.join(ROOT, 'tests', 'out');
 fs.mkdirSync(OUT, { recursive: true });
 const fails = [];
+const GUIDE_SLUGS = ['buffer', 'items', 'maintenance', 'progress', 'silent-deficit', 'writing', 'payment-terms', 'invoice-number', 'lp', 'estimate-vs-invoice'];
 const ok = (cond, msg) => { console.log((cond ? 'OK  ' : 'NG  ') + msg); if (!cond) fails.push(msg); };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 
@@ -54,10 +55,11 @@ const near = (a, b) => Math.abs(a - b) < 1e-6;
 // ---- 2/3. 画面と印刷 ----
 // 本番（Cloudflare Pages の _headers）と同じ CSP をかけて確かめる
 const CSP = fs.readFileSync(path.join(ROOT, '_headers'), 'utf-8').match(/Content-Security-Policy:\s*(.+)/)[1].trim();
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(ROOT, p);
+  let f = path.join(ROOT, p);
+  if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';   // Cloudflare Pages と同じく /guide/buffer → buffer.html
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Content-Security-Policy': CSP }); fs.createReadStream(f).pipe(res);
 }).listen(0);
@@ -66,7 +68,7 @@ const browser = await chromium.launch();
 try {
   for (const [name, vp] of [['PC', { width: 1280, height: 900 }], ['スマホ', { width: 375, height: 800 }]]) {
     for (const page_ of ['/', '/invoice.html', '/guide/buffer.html', '/guide/items.html', '/guide/silent-deficit.html', '/guide/progress.html', '/guide/maintenance.html',
-      '/guide/writing.html', '/guide/payment-terms.html', '/guide/invoice-number.html', '/guide/lp.html', '/guide/estimate-vs-invoice.html']) {
+      '/guide/writing.html', '/guide/payment-terms.html', '/guide/invoice-number.html', '/guide/lp.html', '/guide/estimate-vs-invoice.html', '/guide/']) {
       const ctx = await browser.newContext({ viewport: vp });
       const page = await ctx.newPage();
       const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -87,18 +89,77 @@ try {
       ok(await gp.$eval('#affiliate', (e) => !e.hidden && e.textContent.includes('PR（広告）') && e.querySelectorAll('a[rel="sponsored nofollow noopener"]').length >= 1), `/guide/${g}：PR枠がPR表示つきで出る`);
     }
     const broken = [];
-    for (const g of ['writing', 'payment-terms', 'invoice-number', 'lp', 'estimate-vs-invoice']) {
+    for (const g of [...GUIDE_SLUGS, 'index']) {
       await gp.goto(base + `/guide/${g}.html`);
-      const hrefs = await gp.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => !/^(https?:|#|mailto:)/.test(h)));
+      const hrefs = await gp.$$eval('a[href], img[src], source[srcset]', (as) => as.map((a) => a.getAttribute('href') || a.getAttribute('src') || a.getAttribute('srcset')).filter((h) => !/^(https?:|#|mailto:)/.test(h)));
       for (const h of hrefs) {
-        let f = path.resolve(ROOT, 'guide', h.split('#')[0]);
-        if (f === ROOT || f === ROOT + path.sep) f = path.join(ROOT, 'index.html'); else if (!path.extname(f)) f += '.html';
+        const clean = h.split('#')[0].split('?')[0];
+        let f = clean.startsWith('/') ? path.join(ROOT, clean) : path.resolve(ROOT, 'guide', clean);
+        if (f.endsWith(path.sep) || f === ROOT) f = path.join(f, 'index.html'); else if (!path.extname(f)) f += '.html';
         if (!fs.existsSync(f)) broken.push(`${g}→${h}`);
       }
     }
-    ok(broken.length === 0, `新しい解説ページの内部リンク切れなし（${broken.join(', ') || 'なし'}）`);
+    ok(broken.length === 0, `解説ページの内部リンク・画像の切れなし（${broken.join(', ') || 'なし'}）`);
     await gctx.close();
   }
+  // 解説ページ（共通テンプレート）：幅390で JSエラーなし・横はみ出しなし、OGP画像・CTA・図・目次がある
+  for (const scheme of ['light', 'dark']) {
+    const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
+    await tctx.route(/i\.moshimo\.com/, (r) => r.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
+    const tp = await tctx.newPage();
+    for (const g of [...GUIDE_SLUGS, '']) {
+      const errs = []; const onErr = (e) => errs.push(e.message || e); const onCon = (m) => m.type() === 'error' && errs.push(m.text());
+      tp.on('pageerror', onErr); tp.on('console', onCon);
+      await tp.goto(base + `/guide/${g}`); await tp.waitForLoadState('networkidle');
+      // 遅延読み込みの画像も読み込ませる
+      await tp.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 30)); } scrollTo({ top: 0, behavior: 'instant' }); });
+      await tp.waitForLoadState('networkidle');
+      const info = await tp.evaluate(() => ({
+        over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        og: document.querySelector('meta[property="og:image"]')?.content || '',
+        ogUrl: document.querySelector('meta[property="og:url"]')?.content || '',
+        canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+        twitter: document.querySelector('meta[name="twitter:card"]')?.content || '',
+        cta: [...document.querySelectorAll('.g-cta-end a.g-btn')].map((a) => a.getAttribute('href')),
+        headCta: document.querySelector('.g-site .g-btn')?.textContent.trim() || '',
+        imgs: [...document.querySelectorAll('main img')].filter((i) => !/moshimo/.test(i.src)).map((i) => [i.currentSrc || i.src, i.naturalWidth, i.alt.length]),
+        toc: document.querySelectorAll('.g-toc-inline a').length,
+        h2: document.querySelectorAll('.g-body h2').length,
+        points: document.querySelectorAll('.g-summary li').length,
+        crumb: document.querySelectorAll('.g-crumb li').length,
+      }));
+      const ogFile = path.join(ROOT, info.og.replace(/^https:\/\/estimate\.k-web-lab\.com\//, ''));
+      const png = fs.existsSync(ogFile) ? fs.readFileSync(ogFile) : null;
+      const ogOk = !!png && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630;
+      const name = g || 'index';
+      ok(info.over <= 0 && errs.length === 0, `解説 ${name}（390px・${scheme}）：横はみ出し${info.over}px、JSエラー${errs.length}件 ${errs.join(' | ')}`);
+      if (scheme === 'light') {
+        ok(ogOk && info.ogUrl === info.canonical && info.canonical.startsWith('https://estimate.k-web-lab.com/guide/') && info.twitter === 'summary_large_image',
+          `解説 ${name}：OGP画像 1200×630（${path.relative(ROOT, ogFile)}）、og:url=canonical、Twitterカード`);
+        ok(info.cta.length >= 1 && info.cta.every((h) => /^\/(\?preset=[a-z_]+|invoice)?$/.test(h)) && info.headCta === '無料で見積書を作る', `解説 ${name}：ヘッダーと末尾にCTA（${info.cta.join(' ')}）`);
+        ok(info.imgs.every(([, w, alt]) => w > 0 && alt > 0) && (g === '' || info.imgs.length >= 1), `解説 ${name}：図が読み込まれ alt がある（${info.imgs.length}枚）`);
+        if (g) ok(info.toc === info.h2 && info.h2 >= 3 && info.points === 3 && info.crumb === 3, `解説 ${name}：目次${info.toc}/見出し${info.h2}、わかること${info.points}、パンくず${info.crumb}`);
+      }
+      tp.off('pageerror', onErr); tp.off('console', onCon);
+    }
+    await tctx.close();
+  }
+  {
+    const ok2 = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf-8');
+    ok(ok2.includes('/guide/</loc>') && GUIDE_SLUGS.every((g) => ok2.includes(`/guide/${g}</loc>`)), 'サイトマップに解説一覧と全解説がある');
+  }
+  // ?preset= でひな形を指定して開ける（初めての人はそのまま、入力済みなら確認して断れば変えない）
+  {
+    const pctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const pp = await pctx.newPage();
+    await pp.goto(base + '/?preset=lp'); await pp.waitForLoadState('networkidle');
+    ok((await pp.textContent('#sheet')).includes('コーディング（PC・SP）') && (await pp.inputValue('#f-preset')) === 'lp' && !pp.url().includes('preset='), '?preset=lp：初回はLPのひな形で開き、URLから外す');
+    pp.once('dialog', (d) => d.dismiss());
+    await pp.goto(base + '/?preset=maintenance'); await pp.waitForLoadState('networkidle');
+    ok((await pp.inputValue('#f-preset')) === 'lp', '?preset=：入力済みのときは確認し、断れば置き換えない');
+    await pctx.close();
+  }
+
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(base + '/'); await page.waitForLoadState('networkidle');
