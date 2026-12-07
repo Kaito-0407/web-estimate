@@ -98,3 +98,5 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .inv-dates div { display: flex; gap: 8px; } .inv-dates dt { color: #333; } .inv-dates dd { margin: 0; font-weight: 600; }
 .bank { margin-top: 14px; border: 1px solid #999; padding: 8px 12px; }
 .bank p { margin: 2px 0; } .bank-h { font-weight: 600; }
+.ad-note { margin-top: 8px; font-size: .8rem; color: var(--t2); }
+main.policy { max-width: 42rem; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.8; }

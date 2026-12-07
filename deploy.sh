@@ -7,7 +7,7 @@ node tools/build_guides.mjs                # 解説ページを共通テンプ�
 python3 tools/note_links.py guide/*.html || true   # 関連する note 記事のリンクを最新にする（失敗しても公開は続ける）
 node tests/check.mjs                      # チェックが通らなければ公開しない
 DIST=$(mktemp -d)
-cp -r index.html invoice.html css js guide img _headers robots.txt "$DIST"/
+cp -r index.html invoice.html policy.html css js guide img _headers robots.txt "$DIST"/
 rm -f "$DIST"/img/guide/manifest.json
 cp sitemap.xml "$DIST"/
 # キャッシュ対策：ドメイン全体の Browser Cache TTL（4時間）で CSS/JS が古いまま残るので、
