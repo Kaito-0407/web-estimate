@@ -129,6 +129,8 @@ function head({ title, description, canonical, og, type, ld, extra = '' }) {
 <meta name="twitter:image" content="${og}">
 ${extra}<link rel="stylesheet" href="/css/guide.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1KSQ2SWK8R"></script>
+<script src="/js/ga.js"></script>
 </head>`;
 }
 
