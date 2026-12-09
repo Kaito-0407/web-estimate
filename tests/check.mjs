@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url';
 import { calculate } from '../js/calc.js';
 import { PRESETS, stateFromPreset } from '../js/presets.js';
 import { invoiceMissing, invoiceWarnings } from '../js/invoice-core.js';
+import { GUIDES, BOOKS } from '../tools/guides.data.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -99,6 +100,23 @@ try {
         if (!fs.existsSync(f)) broken.push(`${g}→${h}`);
       }
     }
+    // 参考書籍（楽天ブックス）：載せるページだけに出て、1冊ずつPR表記・rel=sponsored・もしも経由のリンク。外部 script は使わない
+    const AFB = 'https://af.moshimo.com/af/c/click?a_id=5965520&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F';
+    for (const g of [...GUIDE_SLUGS, 'index']) {
+      await gp.goto(base + `/guide/${g}.html`); await gp.waitForLoadState('networkidle');
+      const want = (GUIDES[g]?.books || []).map((k) => BOOKS[k]);
+      const got = await gp.$$eval('.books li', (lis) => lis.map((li) => ({ pr: li.querySelector('.pr')?.textContent, rel: li.querySelector('a')?.getAttribute('rel'), target: li.querySelector('a')?.target,
+        href: li.querySelector('a')?.getAttribute('href'), title: li.querySelector('a')?.textContent, text: li.textContent })));
+      const ext = await gp.$$eval('script[src]', (ss) => ss.map((s) => s.getAttribute('src')).filter((s) => /^(https?:)?\/\//.test(s) && !s.includes('cloudflareinsights')));
+      ok(got.length === want.length && got.every((b, i) => b.pr === 'PR（広告）' && b.rel === 'sponsored nofollow noopener' && b.target === '_blank' && b.href === want[i].href && b.href.startsWith(AFB)
+        && b.title === want[i].title && b.text.includes(`著者：${want[i].author}`)) && ext.length === 0,
+        `/guide/${g}：参考書籍${got.length}冊（想定${want.length}冊）すべてPR表記・rel=sponsored・もしも経由、外部script${ext.length}件`);
+      if (want.length) ok((await gp.textContent('.g-foot-note')).includes('楽天アフィリエイト'), `/guide/${g}：フッターに楽天アフィリエイト参加の表記`);
+    }
+    ok(['writing', 'payment-terms', 'invoice-number', 'estimate-vs-invoice'].every((g) => GUIDES[g].books?.includes('jimu'))
+      && ['buffer', 'items', 'maintenance', 'progress', 'silent-deficit', 'lp'].every((g) => !GUIDES[g].books), '参考書籍：見積書・請求書・インボイス・支払条件の解説にだけ載せる');
+    for (const f of ['index.html', 'invoice.html']) ok(/class="ad-note">[^<]*楽天アフィリエイト/.test(fs.readFileSync(path.join(ROOT, f), 'utf-8')), `${f}：フッターの広告表記に楽天アフィリエイト`);
+    ok(fs.readFileSync(path.join(ROOT, 'policy.html'), 'utf-8').includes('楽天アフィリエイト'), 'policy：楽天アフィリエイト参加の記載');
     ok(broken.length === 0, `解説ページの内部リンク・画像の切れなし（${broken.join(', ') || 'なし'}）`);
     await gctx.close();
   }

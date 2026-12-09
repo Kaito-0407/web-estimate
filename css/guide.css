@@ -217,6 +217,16 @@ body.gd {
 .note-links li { margin: .5em 0; }
 .note-links li::marker { color: var(--mu); }
 
+/* 参考書籍（PR・楽天ブックスへのテキストリンク） */
+.books { margin: 32px 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; }
+.books h2 { margin: 0 0 4px; font-size: 1rem; line-height: 1.5; }
+.books .note { margin: 0 0 10px; font-size: .8125rem; color: var(--mu); }
+.books ul { margin: 0; padding-left: 1.3em; font-size: .9375rem; line-height: 1.7; }
+.books li { margin: .5em 0; overflow-wrap: anywhere; }
+.books li::marker { color: var(--mu); }
+.books .pr { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 4px; font-size: .72rem; font-weight: 700; color: var(--t2); line-height: 1.6; vertical-align: 1px; }
+.books .book-author { color: var(--t2); font-size: .875rem; }
+
 /* 関連する解説・一覧のカード */
 .g-related { margin-top: 24px; padding-top: 40px; padding-bottom: 16px; border-top: 1px solid var(--line); }
 .g-related h2, .g-group h2 { margin: 0 0 16px; font-size: 1.25rem; line-height: 1.5; }
@@ -264,14 +274,14 @@ body.gd {
   .g-cta-end h2 { font-size: 1.2rem; }
   .g-cta-btns { flex-direction: column; }
   .g-cta-btns .g-btn { width: 100%; white-space: normal; }
-  .g-pr, .note-links { padding: 18px; }
+  .g-pr, .note-links, .books { padding: 18px; }
 }
 @media (max-width: 420px) {
   .g-brand-pre { display: none; }
 }
 
 @media print {
-  .g-site, .g-side, .g-toc-inline, .g-cta-mid, .g-cta-end, .g-pr, .g-related, .g-foot { display: none !important; }
+  .g-site, .g-side, .g-toc-inline, .g-cta-mid, .g-cta-end, .g-pr, .books, .g-related, .g-foot { display: none !important; }
   .g-hero { box-shadow: none; clip-path: none; background: none; }
 }
 .g-group .g-card-cat { display: none; }

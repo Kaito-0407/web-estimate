@@ -4,11 +4,12 @@
 // - 本文の中の <!-- fig --> の位置に図を入れる（無ければ「この記事でわかること」の下）。
 // - note のリンク（<!-- note-links --> 〜）は tools/note_links.py が書き換えるので、そのまま引き継ぐ。
 // - guide/index.html（解説一覧）もここで作る。
+// - 参考書籍（<!-- books --> 〜）は guides.data.mjs の books / BOOKS から毎回作る。
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { GUIDES, GROUPS, SITE } from './guides.data.mjs';
+import { GUIDES, GROUPS, SITE, BOOKS } from './guides.data.mjs';
 import { PRESETS } from '../js/presets.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,7 +97,7 @@ function siteFooter() {
       <a href="/">見積書メーカー</a><a href="/invoice">請求書作成</a><a href="/guide/">解説一覧</a><a href="/policy">広告とプライバシー</a>
     </nav>
   </div>
-  <p class="g-foot-note">このツールの計算結果は目安です。最終的な金額は、案件の条件に合わせてご判断ください。当サイトはアフィリエイトプログラム（もしもアフィリエイト）に参加しており、広告を掲載しています。</p>
+  <p class="g-foot-note">このツールの計算結果は目安です。最終的な金額は、案件の条件に合わせてご判断ください。当サイトはアフィリエイトプログラム（もしもアフィリエイト経由の楽天アフィリエイトなど）に参加しており、広告を掲載しています。</p>
 </footer>`;
 }
 
@@ -168,6 +169,17 @@ ${g.endNote ? `<p>${esc(g.endNote)}</p>\n` : ''}<div class="g-cta-btns"><a class
 </section>`;
 }
 
+// 参考書籍：テキストリンクのみ（外部 script・計測画像なし）。1冊ずつ「PR（広告）」を付ける
+function books(g) {
+  if (!g.books?.length) return '';
+  const items = g.books.map((k) => {
+    const b = BOOKS[k];
+    if (!b) throw new Error(`BOOKS に ${k} がない`);
+    return `<li><span class="pr">PR（広告）</span><a href="${esc(b.href)}" rel="sponsored nofollow noopener" referrerpolicy="no-referrer-when-downgrade" target="_blank">${esc(b.title)}</a><span class="book-author">（著者：${esc(b.author)}）</span></li>`;
+  }).join('');
+  return `<!-- books --><section class="books" aria-labelledby="books-h"><h2 id="books-h">参考書籍</h2><p class="note">楽天ブックスの商品ページへのリンクです（もしもアフィリエイト経由の広告リンク）。</p><ul>${items}</ul></section><!-- /books -->\n`;
+}
+
 function card(slug, pages) {
   const g = GUIDES[slug], p = pages[slug];
   const cat = GROUPS.find((x) => x.slugs.includes(slug)).title;
@@ -227,7 +239,7 @@ ${body}
 <!-- /body -->
 </div>
 ${endCta(g)}
-${g.invoice ? '<aside id="affiliate" class="affiliate g-pr" hidden></aside>\n' : ''}${p.noteLinks}
+${g.invoice ? '<aside id="affiliate" class="affiliate g-pr" hidden></aside>\n' : ''}${books(g)}${p.noteLinks}
 </article>
 <aside class="g-side" aria-label="目次とツールの案内">
 <div class="g-side-in">

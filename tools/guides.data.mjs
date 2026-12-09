@@ -9,9 +9,20 @@
 //   cta      … 記事末尾のCTAの見出し
 //   midAt    … 本文の途中のCTAを何番目の見出し（0始まり）の前に入れるか（省略時は真ん中）
 //   related  … 関連する解説（カード）
+//   books    … 参考書籍（下の BOOKS のキー。内容が合うページにだけ置く。省略時は出さない）
 export const SITE = {
   name: 'Web制作の見積書メーカー',
   origin: 'https://estimate.k-web-lab.com',
+};
+
+// 参考書籍（楽天ブックス・もしもアフィリエイト経由のテキストリンク）。
+// 表示するときは必ず「PR（広告）」を付け、rel="sponsored nofollow noopener" にする（景品表示法のステマ規制）。
+// タイトルと著者だけを載せ、評価やおすすめ度は書かない。
+const AF = (id) => `https://af.moshimo.com/af/c/click?a_id=5965520&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F${id}%2F`;
+export const BOOKS = {
+  jimu: { title: 'フリーランスの人にも！個人事業主の事務処理がぜんぶ自分でできる本 見積書、請求書、売掛管理、経理、パートの給与計算まで', author: '北川 知明', href: AF('16390161') },
+  kakutei7: { title: '7日でマスター フリーランス・個人事業主の確定申告がおもしろいくらいわかる本［2026年版］', author: '伴洋太郎', href: AF('18379356') },
+  kakutei20: { title: 'フリーランス＆個人事業主のための確定申告 改訂第20版', author: '税理士法人Bricks＆UK', href: AF('18326673') },
 };
 
 export const GROUPS = [
@@ -115,6 +126,7 @@ export const GUIDES = {
     preset: 'corporate_wp',
     cta: '項目をそろえた見積書を作る',
     related: ['payment-terms', 'estimate-vs-invoice', 'lp', 'items'],
+    books: ['jimu'],
   },
   'payment-terms': {
     short: '有効期限と支払条件',
@@ -131,6 +143,7 @@ export const GUIDES = {
     invoice: true,
     cta: '有効期限つきの見積書を作る',
     related: ['writing', 'estimate-vs-invoice', 'invoice-number', 'progress'],
+    books: ['jimu'],
   },
   'invoice-number': {
     short: 'インボイス登録番号',
@@ -149,6 +162,7 @@ export const GUIDES = {
     cta: '登録番号入りの見積書を作る',
     endNote: '見積書を作ったあとは、同じブラウザで請求書ページを開くと、明細をそのまま請求書にできます。',
     related: ['estimate-vs-invoice', 'writing', 'payment-terms'],
+    books: ['jimu', 'kakutei7', 'kakutei20'],
   },
   lp: {
     short: 'LP制作の見積もり',
@@ -183,5 +197,6 @@ export const GUIDES = {
     midInvoice: true,
     cta: '見積書を作る',
     related: ['writing', 'payment-terms', 'invoice-number', 'progress'],
+    books: ['jimu'],
   },
 };
