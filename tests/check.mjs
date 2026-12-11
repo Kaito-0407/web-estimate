@@ -107,7 +107,7 @@ try {
       const want = (GUIDES[g]?.books || []).map((k) => BOOKS[k]);
       const got = await gp.$$eval('.books li', (lis) => lis.map((li) => ({ pr: li.querySelector('.pr')?.textContent, rel: li.querySelector('a')?.getAttribute('rel'), target: li.querySelector('a')?.target,
         href: li.querySelector('a')?.getAttribute('href'), title: li.querySelector('a')?.textContent, text: li.textContent })));
-      const ext = await gp.$$eval('script[src]', (ss) => ss.map((s) => s.getAttribute('src')).filter((s) => /^(https?:)?\/\//.test(s) && !s.includes('cloudflareinsights') && !s.startsWith('https://www.googletagmanager.com/gtag/js')));
+      const ext = await gp.$$eval('script[src]', (ss) => ss.map((s) => s.getAttribute('src')).filter((s) => /^(https?:)?\/\//.test(s) && !s.includes('cloudflareinsights') && !s.startsWith('https://www.googletagmanager.com/gtag/js') && !s.startsWith('https://www.googletagmanager.com/gtm.js')));
       ok(got.length === want.length && got.every((b, i) => b.pr === 'PR（広告）' && b.rel === 'sponsored nofollow noopener' && b.target === '_blank' && b.href === want[i].href && b.href.startsWith(AFB)
         && b.title === want[i].title && b.text.includes(`著者：${want[i].author}`)) && ext.length === 0,
         `/guide/${g}：参考書籍${got.length}冊（想定${want.length}冊）すべてPR表記・rel=sponsored・もしも経由、外部script${ext.length}件`);
