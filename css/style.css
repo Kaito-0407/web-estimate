@@ -82,7 +82,7 @@ button.ghost { color: var(--t2); }
 @media print {
   @page { size: A4; margin: 14mm; }
   body { background: #fff; }
-  header.site, footer.site, .inputs, .result, .preview > h2 { display: none !important; }
+  header.site, footer.site, .inputs, .result, .preview > h2, .affiliate { display: none !important; }
   .app { display: block; padding: 0; max-width: none; }
   .panel.preview { border: 0; padding: 0; }
   .sheet { border: 0; padding: 0; max-width: none; font-size: 12pt; }

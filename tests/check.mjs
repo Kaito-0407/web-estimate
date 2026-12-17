@@ -107,7 +107,7 @@ try {
       const want = (GUIDES[g]?.books || []).map((k) => BOOKS[k]);
       const got = await gp.$$eval('.books li', (lis) => lis.map((li) => ({ pr: li.querySelector('.pr')?.textContent, rel: li.querySelector('a')?.getAttribute('rel'), target: li.querySelector('a')?.target,
         href: li.querySelector('a')?.getAttribute('href'), title: li.querySelector('a')?.textContent, text: li.textContent })));
-      const ext = await gp.$$eval('script[src]', (ss) => ss.map((s) => s.getAttribute('src')).filter((s) => /^(https?:)?\/\//.test(s) && !s.includes('cloudflareinsights') && !s.startsWith('https://www.googletagmanager.com/gtag/js') && !s.startsWith('https://www.googletagmanager.com/gtm.js')));
+      const ext = await gp.$$eval('script[src]', (ss) => ss.map((s) => s.getAttribute('src')).filter((s) => /^(https?:)?\/\//.test(s) && !s.includes('cloudflareinsights') && !s.startsWith('https://www.googletagmanager.com/gtag/js')));
       ok(got.length === want.length && got.every((b, i) => b.pr === 'PR（広告）' && b.rel === 'sponsored nofollow noopener' && b.target === '_blank' && b.href === want[i].href && b.href.startsWith(AFB)
         && b.title === want[i].title && b.text.includes(`著者：${want[i].author}`)) && ext.length === 0,
         `/guide/${g}：参考書籍${got.length}冊（想定${want.length}冊）すべてPR表記・rel=sponsored・もしも経由、外部script${ext.length}件`);
@@ -231,10 +231,19 @@ try {
   await ip.close();
   await page.reload(); await page.waitForLoadState('networkidle');
   ok((await page.inputValue('#f-invoiceNo')) === 'T1234567890123', '請求書で入れた登録番号が見積書にも反映');
+  // GA4：GTM（カスタムHTMLタグがCSPでブロックされる）を読み込まず、内部アクセスは計測を止める
+  {
+    const gp = await ctx.newPage();
+    await gp.goto(base + '/?kwl_internal=1'); await gp.waitForLoadState('networkidle');
+    const g = await gp.evaluate(() => ({ gtm: [...document.scripts].some((s) => (s.src || '').includes('gtm.js')), cookie: /kwl_internal=1/.test(document.cookie) || location.protocol === 'http:', off: window['ga-disable-G-1KSQ2SWK8R'] === true }));
+    ok(!g.gtm && g.off, `GA4：GTMを読み込まない（${g.gtm ? 'あり' : 'なし'}）、?kwl_internal=1 で計測停止（${g.off}）`);
+    await gp.close();
+  }
   await page.emulateMedia({ media: 'print' });
   const pdf = await page.pdf({ format: 'A4', path: path.join(OUT, 'estimate.pdf'), preferCSSPageSize: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
   ok(pages >= 1 && pages <= 2, `印刷用PDFが${pages}ページ`);
+  ok(await page.evaluate(() => [...document.querySelectorAll('.affiliate')].every((el) => getComputedStyle(el).display === 'none')), '印刷時に広告欄（PR）が見積書に載らない');
   await page.screenshot({ path: path.join(OUT, 'print.png'), fullPage: true });
   await ctx.close();
 } finally { await browser.close(); server.close(); }
